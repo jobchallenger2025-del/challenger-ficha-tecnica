@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PROYECTO FICHAS TÉCNICAS DTO PUBLICIDAD</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#111318;--panel:#1a1d24;--panel2:#20242e;--border:#2a2f3d;
+  --accent:#8cb800;--accent2:#e0007b;--text:#d4daf0;--muted:#5a6080;
+  --input-bg:#13161e;--hdr:52px;
+  --ft-font:'Helvetica Neue','HelveticaNeue',Helvetica,Arial,sans-serif;
+  --fc:#8cb800;         /* ficha accent color - changed by picker */
+  --fc-light:#eef6c8;   /* light bg for table cells */
+  --fc-lighter:#e4f0bb; /* lighter bg for table cells */
+  --fc-dark:#5a7200;    /* dark text for table cells */
+  --ft-sz:8.9333px;--ft-lh:10.8083px;--ft-th-sz:8.0px;--ft-th-lh:9.6px;
+  --ft-hdr-sz:12.8px;--ft-hdr-lh:15px;--ft-brand-sz:28.8px;
+  --ft-dis-sz:7.4667px;--ft-dis-lh:9px;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:'Inter',sans-serif;color:var(--text)}
+
+/* ── APP SHELL ── */
+.app{width:100vw;height:100vh;overflow:hidden;position:relative}
+
+/* ── SLIDES CONTAINER ── */
+.slides{
+  display:flex;width:300vw;height:100%;
+  transition:transform .55s cubic-bezier(.77,0,.18,1);
+}
+.slides.slide-1{transform:translateX(0)}
+.slides.slide-2{transform:translateX(-100vw)}
+.slides.slide-3{transform:translateX(-200vw)}
+
+.slide{width:100vw;height:100%;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
+
+/* ═══════════════════════════
+   SLIDE 1 — BUILDER
+   ═══════════════════════════ */
+
+/* HEADER */
+header{
+  height:var(--hdr);display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;background:var(--panel);border-bottom:1px solid var(--border);
+  flex-shrink:0;z-index:10;
+}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;
+  letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.logo .dot{width:10px;height:10px;background:var(--accent);border-radius:2px}
+.logo span{color:var(--accent)}
+.header-btns{display:flex;gap:8px;align-items:center}
+.btn{padding:6px 16px;border-radius:6px;border:none;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.15);transform:translateY(-1px);box-shadow:0 4px 16px rgba(140,184,0,.35)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--muted)}
+.btn-pink{background:var(--accent2);color:#fff}
+.btn-pink:hover{filter:brightness(1.2)}
+
+/* BIG PDF BUTTON */
+/* ── UNIFIED HEADER BUTTONS ── */
+.btn-main{
+  display:flex;align-items:center;gap:9px;
+  padding:0 20px;height:38px;border-radius:8px;border:none;cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:800;
+  letter-spacing:.6px;text-transform:uppercase;
+  color:#fff;
+  transition:all .25s;
+  position:relative;overflow:hidden;
+  white-space:nowrap;flex-shrink:0;
+}
+.btn-main::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  transform:translateX(-100%);transition:transform .4s;
+}
+.btn-main:hover::before{transform:translateX(100%)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-main .pdf-icon{font-size:1rem}
+.btn-main .pdf-arrow{font-size:.85rem;opacity:.75;transition:transform .2s}
+.btn-main:hover .pdf-arrow{transform:translateX(4px)}
+
+/* Blue palette */
+.btn-main-1{
+  background:linear-gradient(135deg,#1a6b8a,#1e90b8);
+  box-shadow:0 4px 16px rgba(30,144,184,.35);
+}
+.btn-main-1:hover{box-shadow:0 8px 24px rgba(30,144,184,.55)}
+
+.btn-main-2{
+  background:linear-gradient(135deg,#0e4d91,#1565c0);
+  box-shadow:0 4px 16px rgba(21,101,192,.35);
+}
+.btn-main-2:hover{box-shadow:0 8px 24px rgba(21,101,192,.55)}
+
+.btn-main-3{
+  background:linear-gradient(135deg,#00838f,#00acc1);
+  box-shadow:0 4px 16px rgba(0,172,193,.35);
+}
+.btn-main-3:hover{box-shadow:0 8px 24px rgba(0,172,193,.55)}
+
+.btn-main-4{
+  background:linear-gradient(135deg,#0d47a1,#1976d2);
+  box-shadow:0 4px 16px rgba(25,118,210,.35);
+}
+.btn-main-4:hover{box-shadow:0 8px 24px rgba(25,118,210,.6)}
+
+.btn-main-5{
+  background:linear-gradient(135deg,#006064,#0097a7);
+  box-shadow:0 4px 16px rgba(0,151,167,.4);
+  animation:mainPulse 3s ease-in-out infinite;
+}
+.btn-main-5:hover{box-shadow:0 8px 28px rgba(0,151,167,.65)}
+
+@keyframes mainPulse{
+  0%,100%{box-shadow:0 4px 16px rgba(0,151,167,.4)}
+  50%{box-shadow:0 4px 26px rgba(0,151,167,.75)}
+}
+
+/* keep old alias for compat */
+.btn-pdf-big{ display:none }
+
+/* WORKSPACE */
+.workspace{display:flex;flex:1;overflow:hidden}
+.form-panel{width:420px;min-width:300px;flex-shrink:0;background:var(--panel);
+  border-right:2px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.form-header{padding:14px 18px 10px;border-bottom:1px solid var(--border);background:var(--panel2)}
+.form-header h2{font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.form-header p{font-size:.7rem;color:var(--muted)}
+.form-body{flex:1;overflow-y:auto;padding:0 0 20px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+
+.section{border-bottom:1px solid var(--border)}
+.section-title{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;
+  cursor:pointer;background:var(--panel2);font-size:.72rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--text);transition:background .2s;user-select:none}
+.section-title:hover{background:#22263a}
+.section-title .arrow{transition:transform .25s;color:var(--muted);font-size:.8rem}
+.section-title.open .arrow{transform:rotate(90deg)}
+.section-color{width:4px;height:14px;border-radius:2px;margin-right:8px}
+.section-body{padding:14px 18px;display:none;flex-direction:column;gap:10px;background:var(--panel)}
+.section-body.open{display:flex}
+
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.field input,.field textarea,.field select{
+  background:var(--input-bg);border:1px solid var(--border);color:var(--text);
+  border-radius:6px;padding:7px 10px;font-family:'Inter',sans-serif;font-size:.78rem;
+  outline:none;transition:border-color .2s;resize:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(140,184,0,.12)}
+.field textarea{min-height:70px;line-height:1.5}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add-row-btn{display:flex;align-items:center;gap:6px;
+  background:rgba(140,184,0,.08);border:1px dashed rgba(140,184,0,.3);
+  color:var(--accent);border-radius:6px;padding:7px 12px;
+  font-size:.72rem;font-weight:600;cursor:pointer;transition:all .2s}
+.add-row-btn:hover{background:rgba(140,184,0,.15)}
+.ventaja-item{display:flex;gap:6px;align-items:flex-start}
+.ventaja-item textarea{flex:1}
+.del-btn{background:rgba(224,0,123,.1);border:1px solid rgba(224,0,123,.25);color:var(--accent2);
+  width:28px;height:28px;border-radius:5px;cursor:pointer;font-size:.9rem;flex-shrink:0;
+  transition:all .2s;display:flex;align-items:center;justify-content:center}
+.del-btn:hover{background:var(--accent2);color:#fff}
+
+.img-upload{border:2px dashed var(--border);border-radius:8px;padding:16px;
+  text-align:center;cursor:pointer;transition:all .2s;background:var(--input-bg);
+  position:relative;overflow:hidden}
+.img-upload:hover{border-color:var(--accent);background:rgba(140,184,0,.04)}
+.img-upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.img-upload .placeholder{font-size:.72rem;color:var(--muted);pointer-events:none}
+.img-upload .placeholder span{display:block;font-size:1.5rem;margin-bottom:4px}
+.img-thumb{width:100%;max-height:80px;object-fit:contain;display:none;border-radius:4px}
+
+.resizer{width:4px;background:var(--border);cursor:col-resize;transition:background .2s;
+  flex-shrink:0;position:relative;z-index:5}
+.resizer:hover,.resizer.dragging{background:var(--accent)}
+
+.preview-panel{flex:1;display:flex;flex-direction:column;background:#e8e8e8;overflow:hidden}
+.preview-bar{height:50px;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;gap:12px}
+.preview-bar-label{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;gap:8px}
+.live-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:livePulse 2s infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.3}}
+.zoom-controls{display:flex;align-items:center;gap:8px}
+.zoom-btn{
+  background:var(--panel2);border:1px solid var(--border);color:var(--muted);
+  width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:1rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;
+}
+.zoom-btn:hover{color:var(--text);border-color:var(--accent);background:rgba(140,184,0,.08)}
+.zoom-btn:active{transform:scale(.9)}
+#zoom-val{
+  font-size:.72rem;font-weight:700;color:var(--text);
+  min-width:42px;text-align:center;font-variant-numeric:tabular-nums;
+  background:var(--input-bg);border:1px solid var(--border);
+  border-radius:6px;padding:3px 6px;cursor:default;
+}
+/* Slider */
+.zoom-slider-wrap{display:flex;align-items:center;gap:6px}
+.zoom-label{font-size:.6rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:600}
+#zoom-slider{
+  -webkit-appearance:none;appearance:none;
+  width:130px;height:4px;border-radius:4px;outline:none;cursor:pointer;
+  background:linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct,45%), var(--border) var(--pct,45%), var(--border) 100%);
+  transition:background .1s;
+}
+#zoom-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--panel);
+  box-shadow:0 0 6px rgba(140,184,0,.5);cursor:pointer;transition:transform .15s;
+}
+#zoom-slider::-webkit-slider-thumb:hover{transform:scale(1.25)}
+#zoom-slider::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;border:2px solid var(--panel);
+  background:var(--accent);cursor:pointer;
+}
+/* Zoom preset pills */
+.zoom-presets{display:flex;gap:4px}
+.zoom-pill{
+  padding:2px 8px;border-radius:20px;font-size:.62rem;font-weight:700;
+  border:1px solid var(--border);color:var(--muted);cursor:pointer;
+  background:transparent;transition:all .2s;letter-spacing:.3px;
+}
+.zoom-pill:hover{border-color:var(--accent);color:var(--accent)}
+.zoom-pill.active{background:rgba(140,184,0,.12);border-color:var(--accent);color:var(--accent)}
+.zoom-divider{width:1px;height:20px;background:var(--border);margin:0 2px}
+
+.preview-scroll{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;
+  padding:24px;background:#d0d0d0;
+  background-image:radial-gradient(circle,#bbb 1px,transparent 1px);background-size:20px 20px}
+
+/* ═══════════════════════════════════════════
+   FICHA TÉCNICA
+   ═══════════════════════════════════════════ */
+#ficha-wrap{
+  transform-origin:top center;transition:transform .2s;background:#fff;
+  width:1050px;box-shadow:0 8px 40px rgba(0,0,0,.35);
+  font-family:var(--ft-font);font-size:var(--ft-sz);line-height:var(--ft-lh);
+  font-weight:400;flex-shrink:0;color:#222;
+  position:relative;
+}
+.ft-header{display:grid;grid-template-columns:1fr 1fr 1fr;background:#3a3a3a;color:#fff;padding:0}
+.ft-header-cell{padding:9px 18px;display:flex;align-items:center;gap:8px;
+  font-family:var(--ft-font);font-weight:700;font-size:var(--ft-hdr-sz);line-height:var(--ft-hdr-lh);letter-spacing:.02em}
+.ft-header-cell:nth-child(2){justify-content:center;background:#555;font-size:calc(var(--ft-hdr-sz)*1.15)}
+.ft-header-cell:nth-child(3){justify-content:flex-end}
+.ft-model-bars{display:flex;gap:3px}
+.ft-model-bars span{width:8px;height:22px;background:var(--fc);border-radius:1px;display:block}
+.ft-model-bars span:nth-child(1){opacity:.5}
+.ft-model-bars span:nth-child(2){opacity:.75}
+.ft-body{display:grid;grid-template-columns:260px 1fr 265px;gap:0;padding:14px 14px 10px;background:#fff;
+  position:relative;}
+/* Watermark overlay */
+.ft-body::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background-image:var(--watermark-bg);
+  background-repeat:repeat;
+  background-size:420px auto;
+  background-position:center center;
+  opacity:.08;
+  pointer-events:none;
+}
+.ft-body > *{position:relative;z-index:1}
+
+/* ── VERTICAL LAYOUT ── */
+#ficha-wrap.vertical{width:750px}
+#ficha-wrap.vertical .ft-body{
+  display:flex;flex-direction:column;gap:0;padding:12px;
+}
+/* Row 1: image + general table side by side */
+#ficha-wrap.vertical .ft-left{
+  display:grid;grid-template-columns:180px 1fr;gap:12px;
+  margin-bottom:10px;align-items:start;
+}
+#ficha-wrap.vertical .ft-img-box{margin-bottom:0;min-height:160px}
+/* Row 2: specs full width */
+#ficha-wrap.vertical .ft-center{padding:0;margin-bottom:10px}
+/* Row 3: ventajas (title + content) + image2 side by side */
+#ficha-wrap.vertical .ft-right{
+  display:grid;
+  grid-template-columns:1fr 190px;
+  grid-template-rows:auto auto;
+  gap:0 12px;
+  align-items:start;
+}
+/* Title spans only left column, stays glued to its list */
+#ficha-wrap.vertical .ft-ventajas-title{
+  grid-column:1;grid-row:1;
+  margin-bottom:0;
+}
+#ficha-wrap.vertical .ft-ventajas{
+  grid-column:1;grid-row:2;
+  margin-bottom:0;
+}
+/* Image 2 spans both rows on the right, centered */
+#ficha-wrap.vertical .ft-dim-box{
+  grid-column:2;grid-row:1/3;
+  min-height:180px;align-self:stretch;
+}
+#ficha-wrap.vertical .ft-dim-note{
+  grid-column:2;grid-row:3;
+  text-align:center;margin-top:4px;
+}
+
+/* layout toggle buttons */
+.layout-toggle{display:flex;gap:4px;align-items:center}
+.layout-btn{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:4px 10px;border-radius:6px;border:1px solid var(--border);
+  color:var(--muted);background:transparent;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:.68rem;font-weight:600;
+  transition:all .2s;white-space:nowrap;
+}
+.layout-btn:hover{border-color:var(--accent);color:var(--accent)}
+.layout-btn.active{
+  background:rgba(140,184,0,.12);border-color:var(--accent);
+  color:var(--accent);
+}
+.layout-btn svg{flex-shrink:0}
+.ft-img-box{background:#f5f5f5;border:1px solid #ddd;min-height:190px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden}
+.ft-img-box img{max-width:100%;max-height:210px;object-fit:contain}
+.ft-img-box .img-label{font-family:var(--ft-font);font-size:calc(var(--ft-sz)*1.6);color:#bbb;font-style:italic;font-weight:700}
+.ft-mini-table{width:100%;border-collapse:collapse}
+.ft-mini-table th{background:var(--fc);color:#fff;padding:3.5px 7px;text-align:center;
+  font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  font-family:var(--ft-font);font-size:var(--ft-th-sz);line-height:var(--ft-th-lh)}
+.ft-mini-table td{padding:2.6px 7px;border:1px solid #d8d8d8;vertical-align:top;
+  font-family:var(--ft-font);font-size:var(--ft-sz);line-height:var(--ft-lh)}
+.ft-mini-table tr:nth-child(even) td:first-child{background:var(--fc-light);color:var(--fc-dark);font-weight:700}
+.ft-mini-table tr:nth-child(odd)  td:first-child{background:var(--fc-lighter);color:var(--fc-dark);font-weight:700}
+.ft-mini-table td:last-child{color:#1a1a1a;font-weight:400}
+.ft-center{padding:0 12px}
+.ft-center-title,.ft-ventajas-title{background:var(--fc);color:#fff;text-align:center;padding:3.5px 7px;
+  font-family:var(--ft-font);font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  font-size:var(--ft-th-sz);line-height:var(--ft-th-lh);margin-bottom:0}
+.ft-main-table{width:100%;border-collapse:collapse}
+.ft-main-table td{padding:2.6px 7px;border:1px solid #d8d8d8;vertical-align:top;
+  font-family:var(--ft-font);font-size:var(--ft-sz);line-height:var(--ft-lh)}
+.ft-main-table tr:nth-child(even) td:first-child{background:var(--fc-light);color:var(--fc-dark);font-weight:700;width:40%}
+.ft-main-table tr:nth-child(odd)  td:first-child{background:var(--fc-lighter);color:var(--fc-dark);font-weight:700;width:40%}
+.ft-main-table td:last-child{color:#1a1a1a;font-weight:400}
+.ft-ventajas{border:1px solid #d8d8d8;border-top:none;padding:7px 8px;
+  font-family:var(--ft-font);font-size:var(--ft-sz);line-height:var(--ft-lh);color:#1a1a1a;margin-bottom:10px}
+.ft-ventajas p{margin-bottom:3.5px;padding-bottom:3.5px;border-bottom:1px solid #ebebeb}
+.ft-ventajas p:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.ft-dim-box{background:#f9f9f9;border:1px solid #ddd;min-height:150px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:4px;overflow:hidden;flex-direction:column;gap:5px}
+.ft-dim-box img{max-width:100%;max-height:150px;object-fit:contain}
+.ft-dim-box .img-label{font-family:var(--ft-font);font-size:calc(var(--ft-sz)*1.5);color:#bbb;font-style:italic;font-weight:700}
+.ft-dim-note{font-family:var(--ft-font);font-size:var(--ft-dis-sz);line-height:var(--ft-dis-lh);color:#555;text-align:center;font-style:italic}
+.ft-footer{display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;border-top:1px solid #d0d0d0;background:#f7f7f7}
+.ft-disclaimer{font-family:var(--ft-font);font-size:var(--ft-dis-sz);line-height:var(--ft-dis-lh);
+  color:#666;font-style:italic;max-width:60%}
+.ft-brand{font-family:'Barlow Condensed',var(--ft-font);font-size:var(--ft-brand-sz);
+  font-weight:800;color:#0047AB;letter-spacing:.04em;text-align:right;display:flex;justify-content:flex-end;align-items:center}
+.ft-brand img{height:17px;width:auto;display:block}
+.ft-brand-sub{font-family:var(--ft-font);font-size:var(--ft-dis-sz);line-height:var(--ft-dis-lh);
+  color:#888;text-align:right;margin-top:4px}
+
+
+/* ── SLIDE 3 — HISTORIAL ── */
+.history-slide{background:var(--bg);display:flex;flex-direction:column}
+
+.history-topbar{
+  height:var(--hdr);display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;background:var(--panel);border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.history-topbar .logo{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;
+  letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.history-topbar .logo span{color:#f0a500}
+
+.history-body{flex:1;overflow:auto;padding:28px 32px;
+  background:radial-gradient(circle at 80% 20%,rgba(240,165,0,.05) 0%,transparent 50%),var(--bg)}
+
+.hist-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.stat-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;
+  position:relative;overflow:hidden;
+}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-card:nth-child(1)::before{background:var(--accent)}
+.stat-card:nth-child(2)::before{background:var(--accent2)}
+.stat-card:nth-child(3)::before{background:#f0a500}
+.stat-val{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;
+  color:var(--text);line-height:1}
+.stat-lbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;
+  letter-spacing:1.5px;margin-top:4px;font-weight:600}
+
+.hist-table-wrap{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+}
+.hist-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid var(--border);background:var(--panel2);
+}
+.hist-toolbar h3{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;
+  letter-spacing:.5px;color:var(--text)}
+.hist-actions{display:flex;gap:8px}
+.btn-sm{padding:5px 14px;border-radius:6px;border:none;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:.7rem;font-weight:600;transition:all .2s}
+.btn-sm-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-sm-ghost:hover{color:var(--text);border-color:var(--muted)}
+.btn-sm-danger{background:rgba(224,0,123,.1);color:var(--accent2);border:1px solid rgba(224,0,123,.25)}
+.btn-sm-danger:hover{background:var(--accent2);color:#fff}
+
+.hist-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.hist-table thead tr{background:var(--panel2);border-bottom:1px solid var(--border)}
+.hist-table th{
+  padding:10px 16px;text-align:left;font-size:.65rem;font-weight:700;
+  color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;
+}
+.hist-table tbody tr{border-bottom:1px solid var(--border);transition:background .15s}
+.hist-table tbody tr:last-child{border-bottom:none}
+.hist-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.hist-table td{padding:12px 16px;color:var(--text);vertical-align:middle}
+.hist-table td:first-child{color:var(--muted);font-size:.7rem;font-variant-numeric:tabular-nums}
+.td-name{font-weight:600}
+.td-email{color:var(--muted)!important;font-size:.73rem!important}
+.area-badge{
+  display:inline-block;padding:3px 10px;border-radius:20px;font-size:.65rem;font-weight:600;
+  background:rgba(140,184,0,.12);color:var(--accent);border:1px solid rgba(140,184,0,.2);
+}
+.td-doc{font-size:.72rem;color:var(--muted)!important;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.dl-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;font-size:.65rem;font-weight:700;
+  background:rgba(0,229,160,.1);color:#00e5a0;border:1px solid rgba(0,229,160,.2);
+}
+
+.hist-empty{
+  padding:60px 20px;text-align:center;color:var(--muted);
+}
+.hist-empty .hist-empty-icon{font-size:2.5rem;margin-bottom:12px;opacity:.4}
+.hist-empty p{font-size:.8rem;line-height:1.6}
+/* ── SLIDE 2 — ADMIN PANEL ── */
+.admin-slide{
+  background:var(--bg);
+  display:flex;flex-direction:column;
+}
+
+/* Admin top bar */
+.admin-topbar{
+  height:var(--hdr);display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;background:var(--panel);border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.admin-topbar .logo{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.admin-topbar .logo span{color:var(--accent2)}
+.btn-back{
+  display:flex;align-items:center;gap:8px;
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  padding:6px 16px;border-radius:6px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;transition:all .2s;
+}
+.btn-back:hover{border-color:var(--text);color:var(--text);transform:translateX(-2px)}
+
+/* Admin body */
+.admin-body{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  overflow:auto;padding:32px 24px;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(224,0,123,.07) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(140,184,0,.06) 0%, transparent 50%),
+    var(--bg);
+}
+
+.admin-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  width:100%;max-width:540px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  overflow:hidden;
+  animation:cardIn .5s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(30px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+
+.admin-card-header{
+  background:linear-gradient(135deg,#1e1025 0%,#1a1d24 100%);
+  padding:28px 32px 22px;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.admin-card-header::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:160px;height:160px;
+  background:radial-gradient(circle,rgba(224,0,123,.15) 0%,transparent 70%);
+  border-radius:50%;
+}
+.admin-card-header::after{
+  content:'';position:absolute;bottom:-30px;left:-20px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(140,184,0,.1) 0%,transparent 70%);
+  border-radius:50%;
+}
+.admin-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.3);
+  color:#e74c3c;padding:4px 12px;border-radius:20px;
+  font-size:.65rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:14px;
+}
+.admin-card-header h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.7rem;font-weight:800;letter-spacing:.5px;
+  color:var(--text);margin-bottom:6px;
+  position:relative;z-index:1;
+}
+.admin-card-header p{font-size:.75rem;color:var(--muted);line-height:1.5;position:relative;z-index:1}
+
+.admin-card-body{padding:28px 32px;display:flex;flex-direction:column;gap:20px}
+
+/* Form fields */
+.af{display:flex;flex-direction:column;gap:6px}
+.af label{font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.af label .req{color:var(--accent2);font-size:.75rem}
+.af input,.af select{
+  background:var(--input-bg);border:1.5px solid var(--border);color:var(--text);
+  border-radius:8px;padding:11px 14px;font-family:'Inter',sans-serif;
+  font-size:.84rem;outline:none;transition:all .2s;width:100%;
+}
+.af input:focus,.af select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,184,0,.12)}
+.af input.has-error{border-color:var(--accent2)!important;box-shadow:0 0 0 3px rgba(224,0,123,.1)!important}
+.af .err{font-size:.65rem;color:var(--accent2);display:none;margin-top:2px}
+.af.show-err .err{display:block}
+.af.show-err input,.af.show-err select{border-color:var(--accent2)}
+
+.field-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Divider */
+.admin-divider{
+  display:flex;align-items:center;gap:12px;
+  color:var(--muted);font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+}
+.admin-divider::before,.admin-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Password field */
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:46px}
+.pass-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem;
+  transition:color .2s;padding:4px}
+.pass-eye:hover{color:var(--text)}
+.strength-bar{height:3px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden}
+.strength-fill{height:100%;width:0;border-radius:2px;transition:width .3s,background .3s}
+
+/* User summary */
+.user-card{
+  background:rgba(140,184,0,.06);border:1px solid rgba(140,184,0,.2);
+  border-radius:10px;padding:14px 16px;
+  display:none;gap:12px;align-items:center;
+}
+.user-card.show{display:flex}
+.user-card-avatar{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),#5a7a00);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.user-card-info{flex:1}
+.user-card-name{font-weight:700;font-size:.84rem;color:var(--text)}
+.user-card-meta{font-size:.7rem;color:var(--muted);margin-top:2px}
+
+/* Download button */
+.admin-card-footer{padding:0 32px 28px}
+.dl-btn{
+  width:100%;padding:15px;border-radius:10px;border:none;
+  font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:800;
+  letter-spacing:.5px;text-transform:uppercase;
+  cursor:not-allowed;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  position:relative;overflow:hidden;
+}
+.dl-btn.locked{background:var(--border);color:var(--muted)}
+.dl-btn.ready{
+  background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;
+  cursor:pointer;box-shadow:0 6px 24px rgba(231,76,60,.4);
+  animation:btnReady .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes btnReady{from{transform:scale(.95)}to{transform:scale(1)}}
+.dl-btn.ready:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(231,76,60,.6)}
+.dl-btn.loading{background:linear-gradient(135deg,#922b21,#c0392b);color:#fff;cursor:wait}
+.dl-btn.loading::after{
+  content:'';position:absolute;left:-60%;top:0;bottom:0;width:40%;
+  background:rgba(255,255,255,.2);animation:shimmer 1s infinite;
+}
+@keyframes shimmer{to{left:120%}}
+.dl-hint{text-align:center;font-size:.67rem;color:var(--muted);margin-top:10px;line-height:1.5}
+.dl-hint b{color:var(--accent)}
+
+
+/* Color picker removed */
+
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);
+  background:var(--panel);border:1px solid var(--accent);color:var(--accent);
+  padding:8px 22px;border-radius:8px;font-size:.75rem;font-weight:600;z-index:999;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── PRINT-FRIENDLY ── */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  .app, .slide, .workspace, .preview-panel, .preview-scroll {
+    overflow: visible !important; height: auto !important; width: auto !important;
+  }
+  header, .form-panel, .resizer, .preview-bar, .admin-topbar,
+  .admin-body, .admin-slide, .history-slide, .toast,
+  .header-btns, .form-header { display: none !important; }
+  .slides { transform: none !important; width: auto !important; }
+  #ficha-wrap {
+    transform: none !important; box-shadow: none !important;
+    margin: 0 !important; page-break-inside: avoid;
+  }
+  .ft-header { background: #3a3a3a !important; color: #fff !important; }
+  .ft-header-cell:nth-child(2) { background: #555 !important; }
+  .ft-mini-table th, .ft-center-title, .ft-ventajas-title {
+    background: var(--fc) !important; color: #fff !important;
+  }
+  .ft-mini-table td, .ft-main-table td { border-color: #ccc !important; }
+  .ft-mini-table tr:nth-child(even) td:first-child,
+  .ft-main-table tr:nth-child(even) td:first-child {
+    background: var(--fc-light) !important; color: var(--fc-dark) !important;
+  }
+  .ft-mini-table tr:nth-child(odd) td:first-child,
+  .ft-main-table tr:nth-child(odd) td:first-child {
+    background: var(--fc-lighter) !important; color: var(--fc-dark) !important;
+  }
+  .ft-footer { background: #f7f7f7 !important; border-top: 1px solid #d0d0d0 !important; }
+  .ft-img-box, .ft-dim-box { background: #f5f5f5 !important; border: 1px solid #ddd !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="slides slide-1" id="slides">
+
+<!-- ════════════════════════════
+     SLIDE 1 — BUILDER
+     ════════════════════════════ -->
+<div class="slide">
+
+  <header>
+    <div class="logo">
+      <div class="dot"></div>
+      PROYECTO FICHAS TÉCNICAS <span>DTO PUBLICIDAD</span>
+    </div>
+    <!-- Color picker -->
+    <!-- Color picker removed (now automatic by category) -->
+
+    <div class="header-btns">
+      <button class="btn-main btn-main-1" onclick="resetForm()">↺ Resetear</button>
+      <button class="btn-main btn-main-2" onclick="exportHTML()">⬇ Exportar HTML</button>
+      <button class="btn-main btn-main-3" onclick="updatePreview()">↻ Actualizar</button>
+      <button class="btn-main btn-main-4" onclick="goToHistory()">
+        <span class="pdf-icon">📋</span> Historial <span class="pdf-arrow">→</span>
+      </button>
+      <button class="btn-main btn-main-5" onclick="goToAdmin()">
+        <span class="pdf-icon">📄</span> Descargar PDF <span class="pdf-arrow">→</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+
+    <!-- FORM PANEL -->
+    <div class="form-panel" id="form-panel">
+      <div class="form-header">
+        <h2>📋 Constructor de Ficha</h2>
+        <p>Completa los campos y la ficha se actualiza en vivo</p>
+      </div>
+      <div class="form-body">
+
+        <div class="section">
+          <div class="section-title open" onclick="toggleSection(this)">
+            <div style="display:flex;align-items:center;gap:8px"><div class="section-color" style="background:#8cb800"></div>🏷 Encabezado</div>
+            <span class="arrow">›</span>
+          </div>
+          <div class="section-body open">
+            <div class="field-row">
+              <div class="field"><label>Modelo</label><input id="f-modelo" value="CR 356" oninput="liveUpdate()"/></div>
+              <div class="field"><label>Categoría / Línea</label><select id="f-categoria" oninput="liveUpdate()"><option value="Refrigeración">Refrigeración</option><option value="Televisión">Televisión</option><option value="Sonido">Sonido</option><option value="Campanas">Campanas</option><option value="Hornos">Hornos</option><option value="Cocinas">Cocinas</option><option value="Calentadores">Calentadores</option><option value="Lavavajillas">Lavavajillas</option><option value="Pocetas">Pocetas</option><option value="Neveras">Neveras</option><option value="Mini Bares">Mini Bares</option><option value="Cavas">Cavas</option><option value="Congeladores">Congeladores</option><option value="Lavadoras">Lavadoras</option><option value="Aires acondicionados">Aires acondicionados</option><option value="Fabricadores de Hielo">Fabricadores de Hielo</option><option value="Mesones">Mesones</option><option value="Estufas Autosoportadas">Estufas Autosoportadas</option><option value="RTA">RTA</option></select></div>
+            </div>
+            <div class="field"><label>Tipo / Línea</label><input id="f-tipo" value="Doméstica" oninput="liveUpdate()"/></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title open" onclick="toggleSection(this)">
+            <div style="display:flex;align-items:center;gap:8px"><div class="section-color" style="background:#e0007b"></div>🖼 Imagen del Producto</div>
+            <span class="arrow">›</span>
+          </div>
+          <div class="section-body open">
+            <div class="img-upload" onclick="document.getElementById('img1-input').click()">
+              <input type="file" id="img1-input" accept="image/*" onchange="loadImage('img1',this)"/>
+              <img id="img1-thumb" class="img-thumb"/>
+              <div class="placeholder" id="img1-placeholder"><span>📷</span>Clic para cargar imagen principal</div>
+            </div>
+            <div class="img-upload" onclick="document.getElementById('img2-input').click()">
+              <input type="file" id="img2-input" accept="image/*" onchange="loadImage('img2',this)"/>
+              <img id="img2-thumb" class="img-thumb"/>
+              <div class="placeholder" id="img2-placeholder"><span>📐</span>Clic para cargar diagrama dimensional</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title open" onclick="toggleSection(this)">
+            <div style="display:flex;align-items:center;gap:8px"><div class="section-color" style="background:#00b4d8"></div>📊 Características Generales</div>
+            <span class="arrow">›</span>
+          </div>
+          <div class="section-body open" id="general-fields">
+            <div class="field-row"><div class="field"><label>Línea</label><input class="gen-field" data-label="Línea" value="Twin" oninput="liveUpdate()"/></div><div class="field"><label>Ref. Industrial</label><input class="gen-field" data-label="Referencia Industrial" value="9.3569.73.00" oninput="liveUpdate()"/></div></div>
+            <div class="field-row"><div class="field"><label>Código EAN</label><input class="gen-field" data-label="Código EAN" value="7705191043364" oninput="liveUpdate()"/></div><div class="field"><label>Tipo de aparato</label><input class="gen-field" data-label="Tipo de aparato" value="Refrigerador sin escarcha (No Frost)" oninput="liveUpdate()"/></div></div>
+            <div class="field-row"><div class="field"><label>Volumen (L)</label><input class="gen-field" data-label="Volumen de almacenamiento" value="354 L" oninput="liveUpdate()"/></div><div class="field"><label>Clase</label><input class="gen-field" data-label="Clase" value="Tropical ( T )" oninput="liveUpdate()"/></div></div>
+            <div class="field-row"><div class="field"><label>Clasificación</label><input class="gen-field" data-label="Clasificación" value="Refrigerador ( 0°C a 8°C )" oninput="liveUpdate()"/></div><div class="field"><label>Acabado</label><input class="gen-field" data-label="Acabado" value="Acero inoxidable" oninput="liveUpdate()"/></div></div>
+            <div class="field-row"><div class="field"><label>Temp. de trabajo</label><input class="gen-field" data-label="Temperatura de trabajo" value="De 16°C a 43°C Tropical ( T )" oninput="liveUpdate()"/></div><div class="field"><label>Clasif. energética</label><input class="gen-field" data-label="Clasificación energética" value="Clase A" oninput="liveUpdate()"/></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title open" onclick="toggleSection(this)">
+            <div style="display:flex;align-items:center;gap:8px"><div class="section-color" style="background:#f77f00"></div>⚙️ Especificaciones Técnicas</div>
+            <span class="arrow">›</span>
+          </div>
+          <div class="section-body open" id="specs-container"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title open" onclick="toggleSection(this)">
+            <div style="display:flex;align-items:center;gap:8px"><div class="section-color" style="background:#e0007b"></div>✅ Ventajas Competitivas</div>
+            <span class="arrow">›</span>
+          </div>
+          <div class="section-body open" id="ventajas-container"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title open" onclick="toggleSection(this)">
+            <div style="display:flex;align-items:center;gap:8px"><div class="section-color" style="background:#0047ab"></div>🏢 Marca y Pie de Página</div>
+            <span class="arrow">›</span>
+          </div>
+          <div class="section-body open">
+            <div class="field"><label>Nombre de Marca</label><input id="f-marca" value="CHALLENGER" oninput="liveUpdate()"/></div>
+            <div class="field"><label>Vigencia / Subtexto</label><input id="f-vigencia" value="Vigencia desde: Mayo de 2023" oninput="liveUpdate()"/></div>
+            <div class="field"><label>Aviso legal</label><textarea id="f-aviso" rows="2" oninput="liveUpdate()">*El diseño, las dimensiones, especificaciones y colores sujetas a cambios sin previo aviso.</textarea></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="resizer" id="resizer"></div>
+
+    <!-- PREVIEW PANEL -->
+    <div class="preview-panel">
+      <div class="preview-bar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="preview-bar-label"><span class="live-dot"></span>Vista Previa en Vivo</div>
+          <div class="layout-toggle">
+            <button class="layout-btn active" id="btn-landscape" onclick="setLayout('landscape')" title="Horizontal (Paisaje)">
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+                <rect x="0" y="1" width="16" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="5" y1="1" x2="5" y2="11" stroke="currentColor" stroke-width="1"/>
+                <line x1="11" y1="1" x2="11" y2="11" stroke="currentColor" stroke-width="1"/>
+              </svg>
+              Horizontal
+            </button>
+            <button class="layout-btn" id="btn-portrait" onclick="setLayout('portrait')" title="Vertical (Retrato)">
+              <svg width="11" height="15" viewBox="0 0 11 15" fill="currentColor">
+                <rect x="0.75" y="0.75" width="9.5" height="13.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="0.75" y1="5" x2="10.25" y2="5" stroke="currentColor" stroke-width="1"/>
+                <line x1="0.75" y1="10" x2="10.25" y2="10" stroke="currentColor" stroke-width="1"/>
+              </svg>
+              Vertical
+            </button>
+          </div>
+        </div>
+        <div class="zoom-controls">
+          <!-- Preset pills -->
+          <div class="zoom-presets">
+            <button class="zoom-pill" onclick="setZoom(25)">25%</button>
+            <button class="zoom-pill" onclick="setZoom(50)">50%</button>
+            <button class="zoom-pill" onclick="setZoom(75)">75%</button>
+            <button class="zoom-pill" onclick="setZoom(100)">100%</button>
+            <button class="zoom-pill" onclick="setZoom(150)">150%</button>
+            <button class="zoom-pill" onclick="setZoom(200)">200%</button>
+          </div>
+          <div class="zoom-divider"></div>
+          <!-- Slider -->
+          <div class="zoom-slider-wrap">
+            <span class="zoom-label">Zoom</span>
+            <input type="range" id="zoom-slider" min="15" max="200" value="65" step="1" oninput="sliderZoom(this.value)"/>
+          </div>
+          <div class="zoom-divider"></div>
+          <!-- +/- buttons + value -->
+          <button class="zoom-btn" onclick="changeZoom(-5)" title="Alejar">−</button>
+          <span id="zoom-val">65%</span>
+          <button class="zoom-btn" onclick="changeZoom(5)" title="Acercar">+</button>
+          <button class="zoom-btn" onclick="fitZoom()" title="Ajustar a pantalla" style="font-size:.75rem">⊡</button>
+        </div>
+      </div>
+      <div class="preview-scroll" id="preview-scroll">
+        <div id="ficha-wrap">
+          <div class="ft-header">
+            <div class="ft-header-cell"><div class="ft-model-bars"><span></span><span></span><span></span></div><strong id="p-modelo">CR 356</strong></div>
+            <div class="ft-header-cell" id="p-categoria">Refrigeración</div>
+            <div class="ft-header-cell" id="p-tipo">Doméstica</div>
+          </div>
+          <div class="ft-body">
+            <div class="ft-left">
+              <div class="ft-img-box" id="p-img1-box"><div class="img-label">Imagen 1</div></div>
+              <table class="ft-mini-table"><thead><tr><th colspan="2">CARACTERÍSTICAS DE PRODUCTO</th></tr></thead><tbody id="p-gen-table"></tbody></table>
+            </div>
+            <div class="ft-center">
+              <div class="ft-center-title">CARACTERÍSTICAS DE PRODUCTO</div>
+              <table class="ft-main-table"><tbody id="p-specs-table"></tbody></table>
+            </div>
+            <div class="ft-right">
+              <div class="ft-ventajas-title">VENTAJAS COMPETITIVAS</div>
+              <div class="ft-ventajas" id="p-ventajas"></div>
+              <div class="ft-dim-box" id="p-img2-box"><div class="img-label">Imagen 2</div></div>
+              <div class="ft-dim-note" id="p-dim-note">Medidas en cm</div>
+            </div>
+          </div>
+          <div class="ft-footer">
+            <div class="ft-disclaimer" id="p-aviso"></div>
+            <div><div class="ft-brand" id="p-marca"><img src="enlaces/Logo_Challenger.png" alt="Challenger"></div><div class="ft-brand-sub" id="p-vigencia"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /slide 1 -->
+
+
+<!-- ════════════════════════════
+     SLIDE 2 — ADMIN PANEL
+     ════════════════════════════ -->
+<div class="slide admin-slide">
+
+  <div class="admin-topbar">
+    <div class="logo">
+      <div class="dot" style="background:var(--accent2)"></div>
+      PROYECTO FICHAS TÉCNICAS <span>DTO PUBLICIDAD</span>
+      <span style="font-size:.65rem;color:var(--muted);font-family:'Inter',sans-serif;font-weight:400;letter-spacing:1px;border:1px solid var(--border);padding:2px 8px;border-radius:4px;margin-left:6px">PANEL DE DESCARGA</span>
+    </div>
+    <button class="btn-back" onclick="goToBuilder()">
+      ← Volver al Editor
+    </button>
+  </div>
+
+  <div class="admin-body">
+    <div class="admin-card">
+
+      <div class="admin-card-header">
+        <div class="admin-badge">🔐 Acceso controlado</div>
+        <h2>Descargar Ficha Técnica en PDF</h2>
+        <p>Completa tu información y la clave de acceso para habilitar la descarga del documento.</p>
+      </div>
+
+      <div class="admin-card-body">
+
+        <!-- User card preview -->
+        <div class="user-card" id="user-card">
+          <div class="user-card-avatar">👤</div>
+          <div class="user-card-info">
+            <div class="user-card-name" id="uc-name">—</div>
+            <div class="user-card-meta" id="uc-meta">—</div>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="af" id="af-nombre">
+            <label>Nombre y Apellido <span class="req">*</span></label>
+            <input id="sp-nombre" type="text" placeholder="Carlos Rodríguez" oninput="validateAdmin()"/>
+            <span class="err">Campo obligatorio</span>
+          </div>
+          <div class="af" id="af-email">
+            <label>Correo Electrónico <span class="req">*</span></label>
+            <input id="sp-email" type="email" placeholder="carlos@empresa.com" oninput="validateAdmin()"/>
+            <span class="err">Correo inválido</span>
+          </div>
+        </div>
+
+        <div class="af" id="af-area">
+          <label>Área o Departamento <span class="req">*</span></label>
+          <select id="sp-area" onchange="validateAdmin()">
+            <option value="">— Selecciona tu área —</option>
+            <option>Comercial / Ventas</option>
+            <option>Marketing</option>
+            <option>Diseño / Creatividad</option>
+            <option>Producto / Categorías</option>
+            <option>Operaciones</option>
+            <option>Dirección General</option>
+            <option>Tecnología</option>
+            <option>Otro</option>
+          </select>
+          <span class="err">Selecciona un área</span>
+        </div>
+
+        <div class="admin-divider">Clave de acceso</div>
+
+        <div class="af" id="af-pass">
+          <label>Contraseña <span class="req">*</span></label>
+          <div class="pass-wrap">
+            <input id="sp-pass" type="password" placeholder="Ingresa la clave de descarga" oninput="checkPassword()"/>
+            <button class="pass-eye" onclick="toggleEye()" tabindex="-1">👁</button>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          <span class="err" id="pass-err">Contraseña incorrecta</span>
+        </div>
+
+      </div>
+
+      <div class="admin-card-footer">
+        <button class="dl-btn locked" id="dl-btn" onclick="doDownloadPDF()">
+          🔒 Completa los campos para descargar
+        </button>
+        <div class="dl-hint">Al descargar confirmas que eres usuario autorizado de <b>Proyecto Genesis</b>.</div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /slide 2 -->
+
+
+
+<!-- ════════════════════════════
+     SLIDE 3 — HISTORIAL
+     ════════════════════════════ -->
+<div class="slide history-slide">
+
+  <div class="history-topbar">
+    <div class="logo">
+      <div class="dot" style="background:#f0a500"></div>
+      PROYECTO FICHAS TÉCNICAS <span>DTO PUBLICIDAD</span>
+      <span style="font-size:.65rem;color:var(--muted);font-family:'Inter',sans-serif;font-weight:400;letter-spacing:1px;border:1px solid var(--border);padding:2px 8px;border-radius:4px;margin-left:6px">HISTORIAL DE DESCARGAS</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-back" onclick="goToBuilder()">← Volver al Editor</button>
+    </div>
+  </div>
+
+  <div class="history-body">
+
+    <!-- Stats -->
+    <div class="hist-stats">
+      <div class="stat-card">
+        <div class="stat-val" id="stat-total">0</div>
+        <div class="stat-lbl">Total Descargas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-users">0</div>
+        <div class="stat-lbl">Usuarios Únicos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-today">0</div>
+        <div class="stat-lbl">Descargas Hoy</div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="hist-table-wrap">
+      <div class="hist-toolbar">
+        <h3>📋 Registro de Accesos</h3>
+        <div class="hist-actions">
+          <button class="btn-sm btn-sm-ghost" onclick="exportHistoryCSV()">⬇ Exportar CSV</button>
+          <button class="btn-sm btn-sm-danger" onclick="clearHistory()">🗑 Limpiar historial</button>
+        </div>
+      </div>
+      <div id="hist-table-body">
+        <div class="hist-empty">
+          <div class="hist-empty-icon">📂</div>
+          <p>Aún no hay descargas registradas.<br>Cuando alguien descargue una ficha aparecerá aquí.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /slide 3 -->
+
+</div><!-- /slides -->
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════ DATA ════════════
+const defaultSpecs = [
+  ["Capacidad comercial","13,6 Pies cúbicos."],["Tensión / Frecuencia","115 V / 60 Hz"],
+  ["Consumo de energía","16,2 kWh/mes"],["Corriente nominal","1,4 A"],
+  ["Potencia nominal","150 W"],["Gas refrigerante","R600a"],
+  ["Gas espumante","Ciclopentano"],
+  ["Controles","Electrónico multifunción tipo LED Display (ajustable por el usuario)"],
+  ["Tipo de descongelación","Automática"],["Sistema de enfriamiento","Multiflujo"],
+  ["Sistema de condensación","Condensador externo"],["Puertas","Una puerta"],
+  ["Accesorios","Anaqueles removibles translúcidos\nEntrepaños en vidrio templado\nBandejas de gran capacidad para almacenamiento"],
+  ["Manija","Asistida externa"],["Iluminación interior","Tipo LED"],
+  ["Display","Si"],["Rodachinas","Si"],["Patas niveladoras","Si"],
+  ["Dimensiones de empaque","64 cm x 69 cm x 193,1 cm (F x P x A)\nF=Frente P= Profundidad A= Altura"],
+  ["Empaque (local)","Base / Tapa EPS, Caja externa"],
+  ["Empaque (exportación)","Base / Tapa EPS, Caja externa"],
+  ["Peso neto","64 Kg"],["Peso bruto","70 Kg"],
+  ["Dimensión neta","60 cm x 65 cm x 185 cm (F x P x A)\nF=Frente P= Profundidad A= Altura"],
+];
+const defaultVentajas = [
+  "Control electrónico de temperatura multifunción tipo touch.",
+  "Red multi sensor para monitorear parámetros y patrones de uso para alcanzar automáticamente las temperaturas deseadas por el usuario.",
+  "Puerta reversible que le permite elegir el sentido de apertura.",
+  "El espacioso y resistente compartimento para verduras es más grande que el promedio de la industria y se desliza hacia adentro y hacia afuera sin esfuerzo.",
+  "Un ventilador centrífugo DC silencioso garantiza una potente ráfaga de aire frío.",
+  "Bandejas con amplio espacio interior y de fácil limpieza.",
+  "Las bisagras y el radio de la puerta afinado permiten abrir la puerta incluso si el producto está ubicado contra una pared.",
+];
+
+const defaultGeneral = [
+  ["Línea",                   "Twin"],
+  ["Referencia Industrial",   "9.3569.73.00"],
+  ["Código EAN",              "7705191043364"],
+  ["Tipo de aparato",         "Refrigerador sin escarcha (No Frost)"],
+  ["Volumen de almacenamiento","354 L"],
+  ["Clase",                   "Tropical ( T )"],
+  ["Clasificación",           "Refrigerador ( 0°C a 8°C )"],
+  ["Acabado",                 "Acero inoxidable"],
+  ["Temperatura de trabajo",  "De 16°C a 43°C Tropical ( T )"],
+  ["Clasificación energética","Clase A"],
+];
+
+const CATEGORY_COLORS = {
+  "Refrigeración": "#00acc1",
+  "Televisión": "#1565c0",
+  "Sonido": "#0047AB",
+  "Campanas": "#e74c3c",
+  "Hornos": "#d84315",
+  "Cocinas": "#e74c3c",
+  "Calentadores": "#f0a500",
+  "Lavavajillas": "#00838f",
+  "Pocetas": "#2e7d32",
+  "Neveras": "#00acc1",
+  "Mini Bares": "#7b2d8b",
+  "Cavas": "#37474f",
+  "Congeladores": "#0047AB",
+  "Lavadoras": "#1565c0",
+  "Aires acondicionados": "#00acc1",
+  "Fabricadores de Hielo": "#00838f",
+  "Mesones": "#37474f",
+  "Estufas Autosoportadas": "#e74c3c",
+  "RTA": "#8cb800"
+};
+
+// ════════════ PASSWORD ════════════
+const PDF_PASSWORD = 'publicidad123*'; // ← cambia aquí tu contraseña
+
+// ════════════ EMAILJS CONFIG ════════════
+// ⚠️ INSTRUCCIONES:
+// 1. Crea cuenta gratis en https://www.emailjs.com
+// 2. Conecta tu correo Outlook en Dashboard > Email Services
+// 3. Crea un template en Dashboard > Email Templates con variables:
+//    {{from_name}}, {{from_email}}, {{area}}, {{modelo}}, {{fecha}}
+// 4. Copia tus IDs aquí abajo:
+const EMAILJS_PUBLIC_KEY  = 'TU_PUBLIC_KEY';    // Dashboard > Account > API Keys
+const EMAILJS_SERVICE_ID  = 'TU_SERVICE_ID';    // Dashboard > Email Services
+const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';   // Dashboard > Email Templates
+
+let zoom = 65, img1Data = null, img2Data = null;
+let pendingColor = '#8cb800'; // default ficha accent color
+// ════════════ LOGO EMBEBIDO (evita tainted canvas en file://) ════════════
+const logoBase64 = 'data:image/png;base64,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';
+
+// ════════════ INIT ════════════
+window.addEventListener('load', () => {
+  buildGeneralForm(); buildSpecsForm(); buildVentajasForm(); fitZoom(); updatePreview();
+});
+
+// ════════════ NAVIGATION ════════════
+function goTo(slide) {
+  const el = document.getElementById('slides');
+  el.className = 'slides slide-' + slide;
+}
+function goToAdmin() {
+  updatePreview();
+  goTo(2);
+  ['sp-nombre','sp-email','sp-pass'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('sp-area').value='';
+  document.getElementById('strength-fill').style.width='0';
+  document.getElementById('user-card').className='user-card';
+  document.getElementById('dl-btn').className='dl-btn locked';
+  document.getElementById('dl-btn').innerHTML='🔒 Completa los campos para descargar';
+}
+function goToBuilder() { goTo(1); }
+function goToHistory() { goTo(3); renderHistory(); }
+
+// ════════════ ADMIN VALIDATION ════════════
+function validateAdmin() {
+  const nombre = document.getElementById('sp-nombre').value.trim();
+  const email  = document.getElementById('sp-email').value.trim();
+  const area   = document.getElementById('sp-area').value;
+  const pass   = document.getElementById('sp-pass').value.trim(); // trim whitespace
+
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const passOk  = pass === PDF_PASSWORD;
+  const allOk   = nombre.length > 1 && emailOk && area && passOk;
+
+  // Field-level error indicators
+  document.getElementById('af-nombre').classList.toggle('show-err', nombre.length > 0 && nombre.length <= 1);
+  document.getElementById('af-email').classList.toggle('show-err', email.length > 0 && !emailOk);
+  document.getElementById('af-area').classList.toggle('show-err', false);
+  document.getElementById('af-pass').classList.toggle('show-err', pass.length > 0 && !passOk);
+
+  // Password input visual state
+  const passInput = document.getElementById('sp-pass');
+  if (pass.length > 0 && !passOk) {
+    passInput.classList.add('has-error');
+  } else {
+    passInput.classList.remove('has-error');
+  }
+
+  // User card
+  const card = document.getElementById('user-card');
+  if (nombre && email && area) {
+    card.className = 'user-card show';
+    document.getElementById('uc-name').textContent = nombre;
+    document.getElementById('uc-meta').textContent = `${email} · ${area}`;
+  } else {
+    card.className = 'user-card';
+  }
+
+  // Download button
+  const btn = document.getElementById('dl-btn');
+  if (allOk) {
+    btn.className = 'dl-btn ready';
+    btn.innerHTML = '📄 Descargar Ficha PDF';
+  } else if (pass && !passOk) {
+    btn.className = 'dl-btn locked';
+    btn.innerHTML = '🔑 Contraseña incorrecta';
+  } else {
+    btn.className = 'dl-btn locked';
+    btn.innerHTML = '🔒 Completa los campos para descargar';
+  }
+}
+
+function checkPassword() {
+  validateAdmin();
+  const pass = document.getElementById('sp-pass').value.trim(); // trim whitespace
+  const fill = document.getElementById('strength-fill');
+  const pct  = Math.min(100, (pass.length / PDF_PASSWORD.length) * 100);
+  fill.style.width = pct + '%';
+  fill.style.background = pass === PDF_PASSWORD ? '#8cb800' : pct > 60 ? '#f0a500' : '#e74c3c';
+}
+
+function toggleEye() {
+  const inp = document.getElementById('sp-pass');
+  inp.type = inp.type==='password' ? 'text' : 'password';
+}
+
+// ════════════ IMAGE PRELOADER ════════════
+function waitForImages(container) {
+  const imgs = container.querySelectorAll('img');
+  const promises = Array.from(imgs).map(img => {
+    if (img.complete && img.naturalHeight > 0) return Promise.resolve();
+    return new Promise(resolve => {
+      img.onload = resolve;
+      img.onerror = resolve; // don't block on broken images
+      setTimeout(resolve, 5000); // 5s safety timeout
+    });
+  });
+  return Promise.all(promises);
+}
+
+// ════════════ PDF DOWNLOAD ════════════
+async function doDownloadPDF() {
+  if (!document.getElementById('dl-btn').classList.contains('ready')) return;
+
+  const nombre = document.getElementById('sp-nombre').value.trim();
+  const email  = document.getElementById('sp-email').value.trim();
+  const area   = document.getElementById('sp-area').value;
+  const modelo = v('f-modelo') || 'Ficha';
+  const safeModel = modelo.replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ\s]/g, '').replace(/\s+/g, '-').toLowerCase();
+
+  const btn = document.getElementById('dl-btn');
+  btn.className = 'dl-btn loading';
+  btn.innerHTML = '⏳ Preparando imágenes…';
+
+  const el = document.getElementById('ficha-wrap');
+  const prevTransform = el.style.transform;
+  const prevMargin = el.style.marginBottom;
+  el.style.transform = 'scale(1)';
+  el.style.marginBottom = '0';
+
+  // 1. Wait for all images to fully load before rendering
+  await waitForImages(el);
+  btn.innerHTML = '⏳ Generando PDF…';
+
+  // 2. A4 dimensions in mm: 297 x 210 (landscape) or 210 x 297 (portrait)
+  const isVertical = el.classList.contains('vertical');
+  const pageW_mm = isVertical ? 210 : 297;
+  const pageH_mm = isVertical ? 297 : 210;
+  const margin_mm = 5; // 5mm margins on all sides
+
+  // Printable area in mm
+  const printW_mm = pageW_mm - (margin_mm * 2);
+  const printH_mm = pageH_mm - (margin_mm * 2);
+
+  // Convert printable area to px (1mm ≈ 3.7795px at 96dpi)
+  const MM_TO_PX = 3.7795;
+  const printW_px = printW_mm * MM_TO_PX;
+  const printH_px = printH_mm * MM_TO_PX;
+
+  // Source element dimensions
+  const srcW = el.scrollWidth || el.offsetWidth;
+  const srcH = el.scrollHeight || el.offsetHeight;
+
+  // Scale factor to fit entire ficha within printable area
+  const scaleX = printW_px / srcW;
+  const scaleY = printH_px / srcH;
+  const fitScale = Math.min(scaleX, scaleY, 1); // never upscale
+
+  // 3. Configure html2pdf for perfect A4 landscape fit
+  const opt = {
+    margin: [margin_mm, margin_mm, margin_mm, margin_mm],
+    filename: `Ficha-Tecnica-${safeModel}.pdf`,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      backgroundColor: '#ffffff',
+      scrollY: 0,
+      scrollX: 0,
+      width: srcW,
+      height: srcH,
+      onclone: (clonedDoc) => {
+        const cloned = clonedDoc.getElementById('ficha-wrap');
+        if (cloned) {
+          // Reset any zoom/preview transforms
+          cloned.style.transform = `scale(${fitScale})`;
+          cloned.style.transformOrigin = 'top left';
+          cloned.style.boxShadow = 'none';
+          cloned.style.margin = '0';
+          cloned.style.position = 'absolute';
+          cloned.style.top = '0';
+          cloned.style.left = '0';
+
+          // Set a wrapper size so html2canvas captures the scaled dimensions
+          cloned.style.width = srcW + 'px';
+
+          // Force all backgrounds to render
+          cloned.querySelectorAll('*').forEach(node => {
+            node.style.printColorAdjust = 'exact';
+            node.style.webkitPrintColorAdjust = 'exact';
+          });
+        }
+      }
+    },
+    jsPDF: {
+      unit: 'mm',
+      format: 'a4',
+      orientation: isVertical ? 'portrait' : 'landscape'
+    }
+  };
+
+  try {
+    await html2pdf().set(opt).from(el).save();
+
+    el.style.transform = prevTransform;
+    el.style.marginBottom = prevMargin;
+    btn.className = 'dl-btn ready';
+    btn.innerHTML = '✅ PDF Descargado con éxito';
+    setTimeout(() => { btn.innerHTML = '📄 Descargar Ficha PDF'; }, 4000);
+
+    // Log download
+    logDownload(nombre, email, area, modelo);
+
+    // Send email notification via EmailJS
+    sendEmailNotification(nombre, email, area, modelo);
+
+    // SweetAlert2 premium notification
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        icon: 'success',
+        title: '¡PDF Generado Exitosamente!',
+        html: `<div style="text-align:left;font-size:.9rem;line-height:1.7">
+          <b>Modelo:</b> ${escHTML(modelo)}<br>
+          <b>Usuario:</b> ${escHTML(nombre)}<br>
+          <b>Área:</b> ${escHTML(area)}
+        </div>`,
+        confirmButtonText: 'Perfecto',
+        confirmButtonColor: '#8cb800',
+        background: '#1a1d24',
+        color: '#d4daf0',
+        iconColor: '#8cb800',
+        backdrop: 'rgba(0,0,0,.7)',
+        timer: 5000,
+        timerProgressBar: true,
+        showClass: { popup: 'swal2-show' },
+      });
+    } else {
+      showToast(`✅ Descargado por ${nombre} · ${area}`);
+    }
+
+    // Reset password field
+    document.getElementById('sp-pass').value = '';
+    document.getElementById('strength-fill').style.width = '0';
+    validateAdmin();
+
+  } catch (err) {
+    el.style.transform = prevTransform;
+    el.style.marginBottom = prevMargin;
+    btn.className = 'dl-btn ready';
+    btn.innerHTML = '📄 Descargar Ficha PDF';
+    console.error('PDF generation error:', err);
+
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error al generar PDF',
+        text: err.message || 'Ocurrió un problema inesperado. Intenta de nuevo.',
+        confirmButtonText: 'Entendido',
+        confirmButtonColor: '#e74c3c',
+        background: '#1a1d24',
+        color: '#d4daf0',
+        iconColor: '#e74c3c',
+        backdrop: 'rgba(0,0,0,.7)',
+      });
+    } else {
+      showToast('❌ Error al generar PDF');
+    }
+  }
+}
+
+// ════════════ EMAILJS NOTIFICATION ════════════
+async function sendEmailNotification(nombre, email, area, modelo) {
+  // Skip if EmailJS is not configured
+  if (EMAILJS_PUBLIC_KEY === 'TU_PUBLIC_KEY' ||
+      EMAILJS_SERVICE_ID === 'TU_SERVICE_ID' ||
+      EMAILJS_TEMPLATE_ID === 'TU_TEMPLATE_ID') {
+    console.log('📧 EmailJS no configurado. Datos del formulario:');
+    console.log({ nombre, email, area, modelo, fecha: new Date().toLocaleString('es-CO') });
+    return;
+  }
+
+  try {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+
+    const response = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      from_name: nombre,
+      from_email: email,
+      area: area,
+      modelo: modelo,
+      fecha: new Date().toLocaleString('es-CO', {
+        dateStyle: 'full',
+        timeStyle: 'short'
+      }),
+      to_email: email // for auto-reply if template supports it
+    });
+
+    console.log('✅ Email enviado:', response.status, response.text);
+  } catch (error) {
+    console.warn('⚠️ Error al enviar email:', error);
+    // Don't block user flow — email is a background notification
+  }
+}
+
+
+// ════════════ HISTORIAL ════════════
+function logDownload(nombre, email, area, modelo) {
+  const logs = getHistory();
+  logs.unshift({
+    id: Date.now(),
+    fecha: new Date().toLocaleString('es-CO', {dateStyle:'short', timeStyle:'short'}),
+    nombre, email, area, modelo
+  });
+  localStorage.setItem('genesis_history', JSON.stringify(logs));
+  renderHistory();
+}
+
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem('genesis_history') || '[]'); }
+  catch(e) { return []; }
+}
+
+function renderHistory() {
+  const logs = getHistory();
+  const today = new Date().toLocaleDateString('es-CO');
+
+  // Stats
+  document.getElementById('stat-total').textContent = logs.length;
+  const unique = new Set(logs.map(l => l.email)).size;
+  document.getElementById('stat-users').textContent = unique;
+  const todayCount = logs.filter(l => l.fecha && l.fecha.startsWith(new Date().toLocaleDateString('es-CO',{dateStyle:'short'}))).length;
+  document.getElementById('stat-today').textContent = todayCount;
+
+  const wrap = document.getElementById('hist-table-body');
+  if (logs.length === 0) {
+    wrap.innerHTML = `<div class="hist-empty"><div class="hist-empty-icon">📂</div><p>Aún no hay descargas registradas.<br>Cuando alguien descargue una ficha aparecerá aquí.</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <table class="hist-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Fecha y Hora</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Área</th>
+          <th>Documento</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${logs.map((l,i) => `
+          <tr>
+            <td>${logs.length - i}</td>
+            <td>${escHTML(l.fecha||'—')}</td>
+            <td class="td-name">${escHTML(l.nombre||'—')}</td>
+            <td class="td-email">${escHTML(l.email||'—')}</td>
+            <td><span class="area-badge">${escHTML(l.area||'—')}</span></td>
+            <td class="td-doc">${escHTML(l.modelo||'Ficha')}</td>
+            <td><span class="dl-badge">✓ Descargado</span></td>
+          </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+function exportHistoryCSV() {
+  const logs = getHistory();
+  if (!logs.length) { showToast('⚠️ No hay registros para exportar'); return; }
+  const header = ['#','Fecha','Nombre','Correo','Área','Documento'];
+  const rows = logs.map((l,i) => [logs.length-i, l.fecha, l.nombre, l.email, l.area, l.modelo]);
+  const csv = [header, ...rows].map(r => r.map(x => `"${String(x||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'historial-genesis.csv';
+  a.click();
+  showToast('⬇ CSV exportado correctamente');
+}
+
+function clearHistory() {
+  if (!confirm('¿Eliminar todo el historial de descargas? Esta acción no se puede deshacer.')) return;
+  localStorage.removeItem('genesis_history');
+  renderHistory();
+  showToast('🗑 Historial eliminado');
+}
+
+// ════════════ BUILDER LOGIC ════════════
+function buildGeneralForm() {
+  const c = document.getElementById('general-fields');
+  c.innerHTML = '';
+  defaultGeneral.forEach(([k,v]) => addGenRow(k, v, true));
+  const btn = document.createElement('button');
+  btn.className = 'add-row-btn';
+  btn.textContent = '+ Añadir característica';
+  btn.onclick = () => { addGenRow('','', true); liveUpdate(); };
+  c.appendChild(btn);
+}
+
+function addGenRow(label='', value='', deletable=false) {
+  const c = document.getElementById('general-fields');
+  const btn = c.querySelector('.add-row-btn');
+  const row = document.createElement('div');
+  row.className = 'ventaja-item';
+  row.style.gap = '6px';
+  const delBtn = deletable
+    ? `<button class="del-btn" onclick="deleteRow(this)">✕</button>`
+    : '';
+  row.innerHTML = `
+    <div class="field" style="flex:1">
+      <input class="gen-field" placeholder="Nombre del campo"
+        data-label="${label.replace(/"/g,'&quot;')}"
+        value="${label.replace(/"/g,'&quot;')}"
+        oninput="this.dataset.label=this.value;liveUpdate()"/>
+    </div>
+    <div class="field" style="flex:1.2">
+      <input class="gen-field-val" placeholder="Valor"
+        value="${value.replace(/"/g,'&quot;')}"
+        oninput="liveUpdate()"/>
+    </div>
+    ${delBtn}
+  `;
+  c.insertBefore(row, btn || null);
+}
+
+function buildSpecsForm() {
+  const c = document.getElementById('specs-container'); c.innerHTML='';
+  defaultSpecs.forEach(([k,val]) => addSpecRow(k,val,true));
+  const btn=document.createElement('button'); btn.className='add-row-btn'; btn.textContent='+ Añadir especificación';
+  btn.onclick=()=>{ addSpecRow('','',true); updatePreview(); }; c.appendChild(btn);
+}
+function addSpecRow(label='',value='',deletable=false) {
+  const c=document.getElementById('specs-container'); const btn=c.querySelector('.add-row-btn');
+  const row=document.createElement('div'); row.className='field-row ventaja-item'; row.style.gap='6px';
+  const delBtn = deletable ? `<button class="del-btn" onclick="deleteRow(this)">✕</button>` : '';
+  row.innerHTML=`<div class="field" style="flex:0.8"><input placeholder="Característica" value="${escHTML(label)}" oninput="liveUpdate()"/></div><div class="field" style="flex:1"><textarea rows="2" placeholder="Valor" oninput="liveUpdate()">${escHTML(value)}</textarea></div>${delBtn}`;
+  c.insertBefore(row,btn);
+}
+function buildVentajasForm() {
+  const c=document.getElementById('ventajas-container'); c.innerHTML='';
+  defaultVentajas.forEach(v=>addVentaja(v,true));
+  const btn=document.createElement('button'); btn.className='add-row-btn'; btn.textContent='+ Añadir ventaja';
+  btn.onclick=()=>{ addVentaja('',true); updatePreview(); }; c.appendChild(btn);
+}
+function addVentaja(text='',deletable=false) {
+  const c=document.getElementById('ventajas-container'); const btn=c.querySelector('.add-row-btn');
+  const item=document.createElement('div'); item.className='ventaja-item';
+  const delBtn = deletable ? `<button class="del-btn" onclick="deleteRow(this)">✕</button>` : '';
+  item.innerHTML=`<textarea rows="2" placeholder="Ventaja competitiva…" oninput="liveUpdate()">${escHTML(text)}</textarea>${delBtn}`;
+  c.insertBefore(item,btn);
+}
+
+let debTimer=null;
+let lastCategory = '';
+
+function liveUpdate(){ 
+  clearTimeout(debTimer); 
+  debTimer=setTimeout(() => {
+    syncCategoryColor();
+    updatePreview();
+  }, 300); 
+}
+
+function syncCategoryColor() {
+  const cat = v('f-categoria');
+  if (cat === lastCategory) return;
+  lastCategory = cat;
+  const hex = CATEGORY_COLORS[cat];
+  if (hex) {
+    setPendingColor(hex);
+    applyFichaColor(true);
+  }
+}
+
+function updatePreview() {
+  document.getElementById('p-modelo').textContent   = v('f-modelo')   ||'Modelo';
+  document.getElementById('p-categoria').textContent= v('f-categoria')||'Categoría';
+  document.getElementById('p-tipo').textContent     = v('f-tipo')     ||'Tipo';
+  // Read general fields from paired label+value inputs
+  const genRows = [...document.querySelectorAll('#general-fields .ventaja-item')];
+  let gH='';
+  genRows.forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    if (inputs.length >= 2) {
+      const l = inputs[0].value.trim();
+      const val = inputs[1].value.trim();
+      if (l||val) gH += `<tr><td>${escHTML(l)}</td><td>${escHTML(val)}</td></tr>`;
+    }
+  });
+  document.getElementById('p-gen-table').innerHTML=gH;
+  const specRows=document.querySelectorAll('#specs-container .ventaja-item');
+  let sH=''; specRows.forEach(row=>{ const ins=row.querySelectorAll('input,textarea'); if(ins.length>=2){ const l=ins[0].value; const val=ins[1].value.replace(/\n/g,'<br>'); if(l||val) sH+=`<tr><td>${escHTML(l)}</td><td>${val}</td></tr>`; } });
+  document.getElementById('p-specs-table').innerHTML=sH;
+  const ventItems=document.querySelectorAll('#ventajas-container textarea');
+  let vH=''; ventItems.forEach(ta=>{ if(ta.value.trim()) vH+=`<p>${escHTML(ta.value)}</p>`; });
+  document.getElementById('p-ventajas').innerHTML=vH;
+  const brandVal = v('f-marca');
+  const brandEl  = document.getElementById('p-marca');
+  if(brandVal.toUpperCase()==='CHALLENGER'){
+    const logoSrc = logoBase64 || 'enlaces/Logo_Challenger.png';
+    brandEl.innerHTML = `<img src="${logoSrc}" alt="Challenger">`;
+  } else {
+    brandEl.textContent = brandVal || 'BRAND';
+  }
+  document.getElementById('p-vigencia').textContent=v('f-vigencia')||'';
+  document.getElementById('p-aviso').textContent   =v('f-aviso')  ||'';
+  updateImgBox('p-img1-box',img1Data,'Imagen 1');
+  updateImgBox('p-img2-box',img2Data,'Imagen 2');
+}
+function updateImgBox(id,data,fb){
+  const b=document.getElementById(id);
+  b.innerHTML=data?`<img src="${data}" style="max-width:100%;max-height:${id==='p-img2-box'?'150':'210'}px;object-fit:contain"/>` :`<div class="img-label">${fb}</div>`;
+}
+function loadImage(which,input){
+  const file=input.files[0]; if(!file) return;
+  const r=new FileReader(); r.onload=e=>{
+    if(which==='img1'){ img1Data=e.target.result; document.getElementById('img1-thumb').src=img1Data; document.getElementById('img1-thumb').style.display='block'; document.getElementById('img1-placeholder').style.display='none'; }
+    else{ img2Data=e.target.result; document.getElementById('img2-thumb').src=img2Data; document.getElementById('img2-thumb').style.display='block'; document.getElementById('img2-placeholder').style.display='none'; }
+    updatePreview();
+  }; r.readAsDataURL(file);
+  input.value = ''; // Reset value to allow re-selecting same file
+}
+function toggleSection(t){ t.classList.toggle('open'); t.nextElementSibling.classList.toggle('open'); }
+function changeZoom(d){ zoom=Math.max(15,Math.min(200,zoom+d)); applyZoom(); }
+function setZoom(val){ zoom=val; applyZoom(); }
+function sliderZoom(val){ zoom=parseInt(val); applyZoom(); }
+function fitZoom(){
+  const s=document.getElementById('preview-scroll');
+  zoom=Math.floor(((s.clientWidth-48)/1050)*100);
+  zoom=Math.max(15,Math.min(200,zoom)); applyZoom();
+}
+function applyZoom(){
+  const fw=document.getElementById('ficha-wrap');
+  fw.style.transform=`scale(${zoom/100})`;
+  // Update value display
+  document.getElementById('zoom-val').textContent=zoom+'%';
+  // Sync slider
+  const sl=document.getElementById('zoom-slider');
+  if(sl){ sl.value=zoom; const pct=((zoom-15)/(200-15))*100; sl.style.setProperty('--pct',pct+'%'); }
+  // Sync preset pills
+  document.querySelectorAll('.zoom-pill').forEach(p=>{
+    p.classList.toggle('active', parseInt(p.textContent)===zoom);
+  });
+  // Fix layout margin
+  const h=1050*(zoom/100);
+  fw.style.marginBottom=`${-(1050-h)*.5}px`;
+}
+function exportHTML(){
+  updatePreview(); const clone=document.getElementById('ficha-wrap').cloneNode(true); clone.style.transform='none';
+  const full=`<!DOCTYPE html><html><head><meta charset="UTF-8"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#fff}${document.querySelector('style').textContent}</style></head><body>${clone.outerHTML}</body></html>`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([full],{type:'text/html'})); a.download='ficha-tecnica.html'; a.click();
+  showToast('⬇ HTML exportado');
+}
+function resetForm(){
+  if(!confirm('¿Resetear todos los datos?')) return;
+  ['f-modelo','f-categoria','f-tipo','f-marca','f-vigencia','f-aviso'].forEach(id=>document.getElementById(id).value='');
+  buildGeneralForm(); buildSpecsForm(); buildVentajasForm(); img1Data=img2Data=null; updatePreview();
+  showToast('↺ Formulario reseteado');
+}
+function deleteRow(btn) {
+  if (confirm('¿Estás seguro de eliminar esta casilla?')) {
+    btn.parentElement.remove();
+    liveUpdate();
+  }
+}
+
+
+
+// ════════════ LAYOUT TOGGLE ════════════
+let currentLayout = 'landscape';
+
+function setLayout(mode) {
+  currentLayout = mode;
+  const fw = document.getElementById('ficha-wrap');
+  const btnL = document.getElementById('btn-landscape');
+  const btnP = document.getElementById('btn-portrait');
+
+  if (mode === 'portrait') {
+    fw.classList.add('vertical');
+    btnP.classList.add('active');
+    btnL.classList.remove('active');
+    showToast('📄 Modo Vertical activado');
+  } else {
+    fw.classList.remove('vertical');
+    btnL.classList.add('active');
+    btnP.classList.remove('active');
+    showToast('🖼 Modo Horizontal activado');
+  }
+  // Re-fit zoom after layout change
+  setTimeout(fitZoom, 50);
+}
+
+/* Color picker logic removed */
+
+
+function setPendingColor(hex) {
+  pendingColor = hex;
+}
+
+
+function applyFichaColor(silent = false) {
+  const hex = pendingColor;
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  // Light bg: mix with white at 15% opacity
+  const light   = `rgb(${Math.round(r*.15+255*.85)},${Math.round(g*.15+255*.85)},${Math.round(b*.15+255*.85)})`;
+  const lighter = `rgb(${Math.round(r*.10+255*.90)},${Math.round(g*.10+255*.90)},${Math.round(b*.10+255*.90)})`;
+  // Dark text: darken 40%
+  const dark    = `rgb(${Math.round(r*.6)},${Math.round(g*.6)},${Math.round(b*.6)})`;
+  const root = document.documentElement;
+  root.style.setProperty('--fc', hex);
+  root.style.setProperty('--fc-light', light);
+  root.style.setProperty('--fc-lighter', lighter);
+  root.style.setProperty('--fc-dark', dark);
+  // Also update add-row-btn dot in form
+  document.querySelectorAll('.section-color[style*="8cb800"]').forEach(el => el.style.background = hex);
+  if (!silent) showToast('🎨 Color aplicado: ' + hex);
+  closeColorPicker();
+}
+
+function closeColorPicker() {}
+
+
+// Helpers
+function hslToHex(h,s,l) {
+  s/=100; l/=100;
+  const a = s*Math.min(l,1-l);
+  const f = n => { const k=(n+h/30)%12; const c=l-a*Math.max(Math.min(k-3,9-k,1),-1); return Math.round(255*c).toString(16).padStart(2,'0'); };
+  return `#${f(0)}${f(8)}${f(4)}`;
+}
+function hexToRgb(hex) {
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+function v(id){ return document.getElementById(id)?.value||''; }
+function escHTML(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+
+// RESIZER
+const resizer=document.getElementById('resizer'); const formPanel=document.getElementById('form-panel'); let isR=false;
+resizer.addEventListener('mousedown',()=>{ isR=true; resizer.classList.add('dragging'); document.body.style.cursor='col-resize'; document.body.style.userSelect='none'; });
+document.addEventListener('mousemove',e=>{ if(!isR) return; const rect=document.getElementById('workspace').getBoundingClientRect(); formPanel.style.width=Math.max(260,Math.min(e.clientX-rect.left,rect.width-300))+'px'; });
+document.addEventListener('mouseup',()=>{ if(!isR) return; isR=false; resizer.classList.remove('dragging'); document.body.style.cursor=''; document.body.style.userSelect=''; fitZoom(); });
+window.addEventListener('resize', fitZoom);
+</script>
+</body>
+</html>
